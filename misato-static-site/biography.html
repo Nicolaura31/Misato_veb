@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Биография - Мисато Кацураги</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient-3);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            width: calc(50% - 3rem);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-right: auto;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-2);
+            border: 3px solid var(--color-dark);
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -40px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -40px;
+        }
+
+        .timeline-date {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--color-purple);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .timeline-content {
+            padding: 2rem;
+        }
+
+        .timeline-content h3 {
+            color: var(--color-light);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .timeline-content p {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: var(--color-light);
+            opacity: 0.9;
+        }
+
+        .timeline-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .timeline-features li {
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(191, 192, 209, 0.1);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-features li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--color-purple);
+        }
+
+        .timeline-features li:last-child {
+            border-bottom: none;
+        }
+
+        .biography-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .bio-stat {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .bio-stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .bio-stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .bio-stat-label {
+            color: var(--color-light);
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        .key-moments {
+            margin-top: 4rem;
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .moment-card {
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .moment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .moment-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--color-purple);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 2rem;
+            }
+
+            .timeline-item {
+                width: calc(100% - 4rem);
+                margin-left: 4rem !important;
+                padding-left: 2rem !important;
+                padding-right: 0 !important;
+            }
+
+            .timeline-item::before {
+                left: -2.5rem !important;
+                right: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">✧</div>
+                <span>NERV</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-text="Главная">Главная</a></li>
+                <li><a href="about.html" class="nav-link" data-text="О персонаже">О персонаже</a></li>
+                <li><a href="biography.html" class="nav-link active" data-text="Биография">Биография</a></li>
+                <li><a href="gallery.html" class="nav-link" data-text="Галерея">Галерея</a></li>
+                <li><a href="secrets.html" class="nav-link" data-text="Секреты">Секреты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="biography-section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">Биография</h1>
+                <p class="section-subtitle">Хронология жизни и карьеры капитана Мисато Кацураги</p>
+            </div>
+
+            <div class="biography-stats">
+                <div class="bio-stat glass-panel">
+                    <div class="bio-stat-icon">🎂</div>
+                    <div class="bio-stat-number">29</div>
+                    <div class="bio-stat-label">Возраст</div>
+                </div>
+                <div class="bio-stat glass-panel">
+                    <div class="bio-stat-icon">⭐</div>
+                    <div class="bio-stat-number">Капитан</div>
+                    <div class="bio-stat-label">Звание в NERV</div>
+                </div>
+                <div class="bio-stat glass-panel">
+                    <div class="bio-stat-icon">🎓</div>
+                    <div class="bio-stat-number">Доктор</div>
+                    <div class="bio-stat-label">Научная степень</div>
+                </div>
+                <div class="bio-stat glass-panel">
+                    <div class="bio-stat-icon">🛡️</div>
+                    <div class="bio-stat-number">15+</div>
+                    <div class="bio-stat-label">Операций</div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item glass-panel">
+                    <div class="timeline-date">2000 год</div>
+                    <div class="timeline-content">
+                        <h3>Второй удар</h3>
+                        <p>В возрасте 8 лет Мисато стала единственной выжившей в экспедиции своего отца в Антарктиде. Это событие оставило глубокий психологический шрам и стало определяющим моментом в её жизни.</p>
+                        <ul class="timeline-features">
+                            <li>Единственная выжившая из антарктической экспедиции</li>
+                            <li>Получила крест-кулон от отца как последний подарок</li>
+                            <li>Развила психологическую травму и страх близости</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item glass-panel">
+                    <div class="timeline-date">2005-2010</div>
+                    <div class="timeline-content">
+                        <h3>Образование и восстановление</h3>
+                        <p>Годы обучения и психологического восстановления после травмы Второго удара. Мисато проявляет исключительные способности в науках.</p>
+                        <ul class="timeline-features">
+                            <li>Поступление в престижный университет</li>
+                            <li>Специализация в мета-биологии и инженерии</li>
+                            <li>Начало интереса к деятельности организации NERV</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item glass-panel">
+                    <div class="timeline-date">2015 год</div>
+                    <div class="timeline-content">
+                        <h3>Вступление в NERV</h3>
+                        <p>Мисато официально присоединяется к организации NERV, где её научные знания и стратегическое мышление быстро находят применение.</p>
+                        <ul class="timeline-features">
+                            <li>Начало карьеры в качестве научного сотрудника</li>
+                            <li>Участие в проекте Евангелион</li>
+                            <li>Быстрое продвижение по службе благодаря способностям</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item glass-panel">
+                    <div class="timeline-date">2018 год</div>
+                    <div class="timeline-content">
+                        <h3>Операционный директор</h3>
+                        <p>Назначение на должность капитана и операционного директора NERV. Мисато становится ключевой фигурой в борьбе против Ангелов.</p>
+                        <ul class="timeline-features">
+                            <li>Получение звания капитана 3-го ранга</li>
+                            <li>Ответственность за координацию боевых операций</li>
+                            <li>Начало работы с пилонами Евангелионов</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item glass-panel">
+                    <div class="timeline-date">2020 год</div>
+                    <div class="timeline-content">
+                        <h3>Опекунство Синдзи Икари</h3>
+                        <p>Мисато становится официальным опекуном Синдзи Икари, принимая его в свою квартиру и пытаясь создать для него домашнюю атмосферу.</p>
+                        <ul class="timeline-features">
+                            <li>Переезд Синдзи в квартиру Мисато</li>
+                            <li>Попытки преодолеть свои страхи близости</li>
+                            <li>Развитие материнских инстинктов</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-moments">
+                <h2 class="section-title">Ключевые моменты характера</h2>
+                <div class="moments-grid">
+                    <div class="moment-card glass-panel">
+                        <div class="moment-icon">🎭</div>
+                        <h4>Двойственность натуры</h4>
+                        <p>Сочетание профессиональной компетентности и личной неорганизованности</p>
+                    </div>
+                    <div class="moment-card glass-panel">
+                        <div class="moment-icon">💔</div>
+                        <h4>Эмоциональные барьеры</h4>
+                        <p>Трудности в установлении близких отношений из-за детской травмы</p>
+                    </div>
+                    <div class="moment-card glass-panel">
+                        <div class="moment-icon">🛡️</div>
+                        <h4>Защита подопечных</h4>
+                        <p>Сильное чувство ответственности за пилотов Евангелионов</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="particles-container"></div>
+    
+    <script src="js/script.js"></script>
+    <script>
+        // Timeline animations
+        class TimelineAnimations {
+            constructor() {
+                this.timelineItems = document.querySelectorAll('.timeline-item');
+                this.init();
+            }
+
+            init() {
+                this.observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, index) => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                entry.target.style.animation = `fadeInUp 0.8s ease-out ${index * 0.2}s forwards`;
+                            }, 100);
+                            this.observer.unobserve(entry.target);
+                        }
+                    });
+                }, { 
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                });
+
+                this.timelineItems.forEach(item => {
+                    this.observer.observe(item);
+                });
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new TimelineAnimations();
+        });
+    </script>
+</body>
+</html>

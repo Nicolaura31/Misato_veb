@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Галерея - Мисато Кацураги</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(96, 81, 155, 0.3);
+            border: 1px solid rgba(191, 192, 209, 0.2);
+            color: var(--color-light);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient-2);
+            transform: translateY(-2px);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--gradient-2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item::before {
+            content: '🖼️ ' attr(data-title);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--color-light);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-1);
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 0.4;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(96, 81, 155, 0.4);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(30, 32, 44, 0.9);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .gallery-caption h3 {
+            color: var(--color-purple);
+            margin-bottom: 0.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .gallery-caption p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 32, 44, 0.95);
+            z-index: 10000;
+            backdrop-filter: blur(20px);
+        }
+
+        .lightbox-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+            background: var(--gradient-2);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--color-light);
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--color-purple);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .lightbox-description {
+            color: var(--color-light);
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .gallery-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--color-light);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">✧</div>
+                <span>NERV</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-text="Главная">Главная</a></li>
+                <li><a href="about.html" class="nav-link" data-text="О персонаже">О персонаже</a></li>
+                <li><a href="biography.html" class="nav-link" data-text="Биография">Биография</a></li>
+                <li><a href="gallery.html" class="nav-link active" data-text="Галерея">Галерея</a></li>
+                <li><a href="secrets.html" class="nav-link" data-text="Секреты">Секреты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">Галерея Мисато</h1>
+                <p class="section-subtitle">Визуальная хроника жизни капитана NERV</p>
+            </div>
+
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="uniform">Униформа</button>
+                <button class="filter-btn" data-filter="casual">Повседневная</button>
+                <button class="filter-btn" data-filter="command">Командный центр</button>
+                <button class="filter-btn" data-filter="symbols">Символика</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item glass-panel" data-category="uniform" data-image="1">
+                    <div class="gallery-caption">
+                        <h3>Официальный портрет</h3>
+                        <p>Мисато в стандартной униформе NERV с нашивками капитана</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item glass-panel" data-category="casual" data-image="2">
+                    <div class="gallery-caption">
+                        <h3>Домашняя атмосфера</h3>
+                        <p>Мисато в своей квартире с Пени-пенем</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item glass-panel" data-category="command" data-image="3">
+                    <div class="gallery-caption">
+                        <h3>Командный центр</h3>
+                        <p>Координация операции против Ангела</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item glass-panel" data-category="symbols" data-image="4">
+                    <div class="gallery-caption">
+                        <h3>Крест-кулон</h3>
+                        <p>Символический подарок от отца, переживший Второй удар</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item glass-panel" data-category="uniform" data-image="5">
+                    <div class="gallery-caption">
+                        <h3>Тактическое планирование</h3>
+                        <p>Разработка стратегии против Ангелов</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item glass-panel" data-category="casual" data-image="6">
+                    <div class="gallery-caption">
+                        <h3>Отдых с пивом</h3>
+                        <p>Моменты расслабления после тяжелых операций</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-stats">
+                <div class="stat-item glass-panel">
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">Уникальных образов</div>
+                </div>
+                <div class="stat-item glass-panel">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Основных стиля</div>
+                </div>
+                <div class="stat-item glass-panel">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Харизмы</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <div class="lightbox-content glass-panel">
+            <h2 class="lightbox-title" id="lightbox-title">Название изображения</h2>
+            <div class="lightbox-image-placeholder">
+                <div style="width: 400px; height: 300px; background: var(--gradient-3); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--color-light); font-family: 'Orbitron'; margin: 0 auto 1rem;">
+                    🖼️ Изображение
+                </div>
+            </div>
+            <p class="lightbox-description" id="lightbox-description">Описание изображения...</p>
+        </div>
+    </div>
+
+    <div class="particles-container"></div>
+    
+    <script src="js/script.js"></script>
+    <script>
+        // Gallery functionality
+        class Gallery {
+            constructor() {
+                this.filters = document.querySelectorAll('.filter-btn');
+                this.items = document.querySelectorAll('.gallery-item');
+                this.lightbox = document.getElementById('lightbox');
+                this.init();
+            }
+
+            init() {
+                this.setupFilters();
+                this.setupLightbox();
+            }
+
+            setupFilters() {
+                this.filters.forEach(filter => {
+                    filter.addEventListener('click', () => {
+                        // Remove active class from all filters
+                        this.filters.forEach(f => f.classList.remove('active'));
+                        // Add active class to clicked filter
+                        filter.classList.add('active');
+                        
+                        const filterValue = filter.getAttribute('data-filter');
+                        this.filterItems(filterValue);
+                    });
+                });
+            }
+
+            filterItems(category) {
+                this.items.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    
+                    if (category === 'all' || itemCategory === category) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 100);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            }
+
+            setupLightbox() {
+                this.items.forEach(item => {
+                    item.addEventListener('click', () => {
+                        this.openLightbox(item);
+                    });
+                });
+
+                // Close lightbox on background click
+                this.lightbox.addEventListener('click', (e) => {
+                    if (e.target === this.lightbox) {
+                        this.closeLightbox();
+                    }
+                });
+
+                // Close on Escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.closeLightbox();
+                    }
+                });
+            }
+
+            openLightbox(item) {
+                const title = item.querySelector('h3')?.textContent || 'Изображение';
+                const description = item.querySelector('p')?.textContent || 'Описание отсутствует';
+                const imageId = item.getAttribute('data-image');
+
+                document.getElementById('lightbox-title').textContent = title;
+                document.getElementById('lightbox-description').textContent = description;
+
+                this.lightbox.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+
+                // Add opening animation
+                setTimeout(() => {
+                    this.lightbox.style.opacity = '1';
+                }, 10);
+            }
+
+            closeLightbox() {
+                this.lightbox.style.opacity = '0';
+                setTimeout(() => {
+                    this.lightbox.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            }
+        }
+
+        // Initialize gallery when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new Gallery();
+        });
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "misato-katsuragi-website",
+  "version": "1.0.0",
+  "description": "Фан-сайт посвященный капитану Мисато Кацураги из Евангелиона",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'No dev server needed for static site'",
+    "build": "echo 'No build process needed'",
+    "start": "echo 'Static site - open index.html in browser'"
+  },
+  "keywords": [
+    "evangelion",
+    "eva",
+    "misato",
+    "katsuragi",
+    "anime",
+    "fan-site"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/misato-website"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
